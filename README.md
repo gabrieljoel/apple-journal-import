@@ -6,8 +6,7 @@
   <a href="#use"><b>Use it</b></a> ·
   <a href="#how-it-works"><b>How it works</b></a> ·
   <a href="FORMAT.md"><b>The format</b></a> ·
-  <a href="#how-it-was-made"><b>How it was made</b></a> ·
-  <a href="https://gabezen.com/blog/import-day-one-to-apple-journal/"><b>The write-up</b></a>
+  <a href="#how-it-was-made"><b>How it was made</b></a>
 </p>
 
 Apple Journal has no import. These tools write entries, places and photos straight into Journal's Core Data store on a Mac, through Apple's own data model, and Journal syncs them to iCloud by itself.
@@ -121,8 +120,6 @@ The conversion from Day One isn't in this repo; mine was throwaway code for my d
 
 If Journal's "Create Entry" action shows up in Shortcuts on your device, Felix Wong's [Day One to Apple Journal with Shortcuts](https://felixwong.com/2026/08/how-i-imported-day-one-into-apple-journal/) uses only supported parts. James Troutman [moved 4,925 entries](https://namelyjt.com/2026/11/09/journaling/) on Macs that way, a hundred at a time, quitting Journal between batches. Both added photos by hand, and Shortcuts' location field won't take a variable, so places don't carry. Day One's forum has a thread on its "Create Entry" action [clashing with Journal's](https://forums.dayoneapp.com/forums/topic/unknown-actions-for-day-one-shortcuts-on-macos/).
 
-## More
-
-The long version, with what each route cost and a checklist for moving off Day One: [Import Day One to Apple Journal](https://gabezen.com/blog/import-day-one-to-apple-journal/).
+## License
 
 MIT license. Not affiliated with Apple or Day One.
