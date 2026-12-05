@@ -36,7 +36,7 @@ The full attribute lists, the photo and place JSON and how deleting works are in
 
 ## How it was made
 
-[Claude Code](https://claude.com/claude-code) wrote and ran this code in one session of about an hour and a half, while I watched, approved and pushed back. The database route, from "yes, reverse engineer it" to the last batch, took about 40 minutes of that. I didn't read the model or write the Swift by hand. I did decide when to stop trying the supported routes, and I read the audit. Three things went wrong on the way and are fixed here:
+[Claude Code](https://claude.com/claude-code) wrote and ran this code in one session of about an hour and a half, while I watched, approved and pushed back. The database route, from "yes, reverse engineer it" to the audit passing, took about 40 minutes of that. I didn't read the model or write the Swift by hand. I did decide when to stop trying the supported routes, and I read the audit. Three things went wrong on the way and are fixed here:
 
 - **The keystrokes in the wrong window**, above. Gone with GUI scripting.
 - **A doubled `0x01` byte.** Asset JSON copied from a database dump kept Core Data's inline-storage marker, so it was stored twice. Writing plain JSON through Core Data fixes it ([FORMAT.md](FORMAT.md#assets-journalentryassetmo)).
