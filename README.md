@@ -18,7 +18,7 @@ I used them once, to move my journal off Day One: 728 entries from June 2023 on,
 
 ## Why
 
-I was paying for Day One and wanted to stop. Journal is free, but it imports nothing.
+I was paying for Day One and wanted to save the money. Journal is free, but it imports nothing.
 
 The documented route is a Shortcut that calls Journal's "Create Entry" action once per entry, which can set a past date. On my Mac it never got started. A generated `.shortcut` file was refused ("contains features not supported on this device"). Building it by hand, the first "Create Entry" that came up was Day One's own action with the same name, and Journal's never appeared in the action list, even after re-registering the app.
 
@@ -36,7 +36,7 @@ The full attribute lists, the photo and place JSON and how deleting works are in
 
 ## How it was made
 
-[Claude Code](https://claude.com/claude-code) wrote and ran this code in one session while I watched, approved and pushed back. I didn't read the model or write the Swift by hand. I did decide when to stop trying the supported routes, and I read the audit. Three things went wrong on the way and are fixed here:
+[Claude Code](https://claude.com/claude-code) wrote and ran this code in one session of about an hour and a half, while I watched, approved and pushed back. The database route, from "yes, reverse engineer it" to the last batch, took about 40 minutes of that. I didn't read the model or write the Swift by hand. I did decide when to stop trying the supported routes, and I read the audit. Three things went wrong on the way and are fixed here:
 
 - **The keystrokes in the wrong window**, above. Gone with GUI scripting.
 - **A doubled `0x01` byte.** Asset JSON copied from a database dump kept Core Data's inline-storage marker, so it was stored twice. Writing plain JSON through Core Data fixes it ([FORMAT.md](FORMAT.md#assets-journalentryassetmo)).
