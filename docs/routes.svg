@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-label="Three routes tried. 1, Shortcuts: stopped; Journal's Create Entry action never appeared on the Mac and a signed .shortcut was refused. 2, GUI scripting: wrong window; the first keystrokes typed into another terminal window. 3, Core Data: worked; Apple's own model, one test entry, Journal synced it by itself.">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      .card { fill: #161d2e; stroke: #2c3650; stroke-width: 1.5; }
+      .step { fill: #8f9bb3; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; }
+      .h { fill: #ffffff; font-size: 21px; font-weight: 700; }
+      .t { fill: #b6c0d3; font-size: 14.5px; }
+      .tag { font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; }
+    </style>
+  </defs>
+  <rect width="880" height="300" rx="16" fill="#0f1320"/>
+  <text x="40" y="50" class="sans" font-size="20" font-weight="700" fill="#ffffff">Three routes in, one worked</text>
+  <text x="40" y="76" class="sans" font-size="14.5" fill="#8f9bb3">macOS 27.2, Journal model JournalData_27</text>
+
+  <g class="sans">
+    <!-- 1 -->
+    <rect class="card" x="40" y="100" width="253" height="164" rx="12"/>
+    <text x="60" y="130" class="step">ROUTE 1</text>
+    <rect x="196" y="114" width="78" height="24" rx="12" fill="#3a1d24"/>
+    <text x="235" y="131" text-anchor="middle" class="tag" fill="#ff7b72">STOPPED</text>
+    <text x="60" y="164" class="h">Shortcuts</text>
+    <text x="60" y="192" class="t">Journal's Create Entry action</text>
+    <text x="60" y="212" class="t">never appeared on the Mac.</text>
+    <text x="60" y="232" class="t">A signed .shortcut was refused.</text>
+
+    <!-- 2 -->
+    <rect class="card" x="313" y="100" width="254" height="164" rx="12"/>
+    <text x="333" y="130" class="step">ROUTE 2</text>
+    <rect x="421" y="114" width="126" height="24" rx="12" fill="#3a2e14"/>
+    <text x="484" y="131" text-anchor="middle" class="tag" fill="#e3b341">WRONG WINDOW</text>
+    <text x="333" y="164" class="h">GUI scripting</text>
+    <text x="333" y="192" class="t">Journal never came to the front.</text>
+    <text x="333" y="212" class="t">The first keystrokes typed into</text>
+    <text x="333" y="232" class="t">another terminal window.</text>
+
+    <!-- 3 -->
+    <rect x="587" y="100" width="253" height="164" rx="12" fill="#13251c" stroke="#2f7a4a" stroke-width="1.5"/>
+    <text x="607" y="130" class="step">ROUTE 3</text>
+    <rect x="740" y="114" width="80" height="24" rx="12" fill="#1c3a28"/>
+    <text x="780" y="131" text-anchor="middle" class="tag" fill="#4ade80">WORKED</text>
+    <text x="607" y="164" class="h">Core Data</text>
+    <text x="607" y="192" class="t">Write through Apple's own</text>
+    <text x="607" y="212" class="t">model. One test entry first:</text>
+    <text x="607" y="232" class="t">Journal synced it by itself.</text>
+  </g>
+</svg>

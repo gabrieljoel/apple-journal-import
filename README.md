@@ -1,4 +1,14 @@
-# apple-journal-import
+<p align="center">
+  <img src="docs/hero.svg" width="880" alt="apple-journal-import: Apple Journal has no import, so this writes straight into its Core Data store and Journal syncs it to iCloud. 728 entries moved, 707 with their place, 62 photo and video files, 728 of 728 passed the audit.">
+</p>
+
+<p align="center">
+  <a href="#use"><b>Use it</b></a> ·
+  <a href="#how-it-works"><b>How it works</b></a> ·
+  <a href="FORMAT.md"><b>The format</b></a> ·
+  <a href="#how-it-was-made"><b>How it was made</b></a> ·
+  <a href="https://gabezen.com/blog/import-day-one-to-apple-journal/"><b>The write-up</b></a>
+</p>
 
 Apple Journal has no import. These tools write entries, places and photos straight into Journal's Core Data store on a Mac, through Apple's own data model, and Journal syncs them to iCloud by itself.
 
@@ -12,9 +22,17 @@ I was paying for Day One and wanted to stop. Journal is free, but it imports not
 
 The documented route is a Shortcut that calls Journal's "Create Entry" action once per entry, which can set a past date. On my Mac it never got started. A generated `.shortcut` file was refused ("contains features not supported on this device"). Building it by hand, the first "Create Entry" that came up was Day One's own action with the same name, and Journal's never appeared in the action list, even after re-registering the app.
 
+<p align="center"><img src="docs/routes.svg" width="880" alt="Three routes in, one worked. Shortcuts: stopped. GUI scripting: wrong window. Core Data: worked."></p>
+
 GUI scripting came next, and on the first run Journal never came to the front, so the keystrokes went into another terminal window. After that every keystroke checked that Journal was frontmost first, and the check stopped several runs. Typing 728 entries through the UI was never going to be a good idea.
 
+## How it works
+
 Then I looked at the disk. Journal keeps everything in a Core Data store, and Apple ships the model readable inside `JournalShared.framework`. Two entries typed by hand, compared before and after, showed the rest: RTF for the title and text, a CRDT for multi-device edits, flags for iCloud sync. One test entry written through Apple's model showed up in Journal, which rewrote its RTF and uploaded it to iCloud on its own. Everything here builds on that.
+
+<p align="center"><img src="docs/store.svg" width="880" alt="Inside moments.sqlite: JournalMO, JournalEntryMO, JournalEntryAssetMO and JournalEntryAssetFileAttachmentMO, with the fields that trip you up: RTF title and text, the CRDT, the 0x01 byte before asset JSON, the file path, and the upload flag."></p>
+
+The full attribute lists, the photo and place JSON and how deleting works are in [FORMAT.md](FORMAT.md).
 
 ## How it was made
 
@@ -47,6 +65,8 @@ You need a Mac with Journal set up and syncing, Xcode's command line tools, and 
 make                     # builds bin/journal-*
 bin/journal-inspect      # stop if the model isn't JournalData_27 and the attributes differ from FORMAT.md
 ```
+
+<p align="center"><img src="docs/batch.svg" width="880" alt="One batch, the safe way: quit Journal, back up, journal-insert, journal-enrich, open Journal, wait for zero pending uploads; then journal-audit checks every entry."></p>
 
 1. **Make one entry in Journal by hand** if it's empty, so there's a journal to add to.
 2. **Write `entries.json`** from your old app (format below).

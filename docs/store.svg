@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" aria-label="Inside moments.sqlite. JournalMO has many JournalEntryMO through journals. An entry has many JournalEntryAssetMO. A photo or video asset has a JournalEntryAssetFileAttachmentMO pointing at a file under Attachments. Notes: title and text are RTF; mergeableAttributes is a CRDT, the bytes crdt, version 7, then protobuf; assetMetaData is 0x01 then JSON; filePath is entry/asset/file.ext; isUploadedToCloud false makes Journal upload.">
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b7891"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      .ent { fill: #161d2e; stroke: #2c3650; stroke-width: 1.5; }
+      .head { fill: #232c42; }
+      .en { fill: #ffffff; font-size: 14px; font-weight: 700; }
+      .f { fill: #c9d1e0; font-size: 12.5px; }
+      .k { fill: #ff8fb8; }
+      .note { fill: #8f9bb3; font-size: 12.5px; }
+      .rel { fill: #6b7891; font-size: 12px; }
+    </style>
+  </defs>
+  <rect width="880" height="470" rx="16" fill="#0f1320"/>
+  <text x="40" y="50" class="sans" font-size="20" font-weight="700" fill="#ffffff">Inside moments.sqlite</text>
+  <text x="40" y="76" class="sans" font-size="14.5" fill="#8f9bb3">Core Data, model JournalData_27. Read it with SQLite; write it only through Apple's model.</text>
+
+  <g class="mono">
+    <!-- JournalMO -->
+    <rect class="ent" x="40" y="104" width="220" height="96" rx="10"/>
+    <path class="head" d="M40 114 a10 10 0 0 1 10 -10 h200 a10 10 0 0 1 10 10 v20 h-220 z"/>
+    <text x="56" y="125" class="en">JournalMO</text>
+    <text x="56" y="156" class="f">id · sortOrder</text>
+    <text x="56" y="176" class="f"><tspan class="k">mergeableAttributes</tspan></text>
+    <text x="56" y="192" class="note sans">no name column</text>
+
+    <!-- JournalEntryMO -->
+    <rect class="ent" x="330" y="104" width="250" height="196" rx="10"/>
+    <path class="head" d="M330 114 a10 10 0 0 1 10 -10 h230 a10 10 0 0 1 10 10 v20 h-250 z"/>
+    <text x="346" y="125" class="en">JournalEntryMO</text>
+    <text x="346" y="156" class="f">id  <tspan fill="#8f9bb3">uuid</tspan></text>
+    <text x="346" y="176" class="f">entryDate · createdDate</text>
+    <text x="346" y="196" class="f"><tspan class="k">title · text</tspan>  <tspan fill="#8f9bb3">RTF</tspan></text>
+    <text x="346" y="216" class="f"><tspan class="k">mergeableAttributes</tspan>  <tspan fill="#8f9bb3">CRDT</tspan></text>
+    <text x="346" y="236" class="f">assetOrdering  <tspan fill="#8f9bb3">JSON</tspan></text>
+    <text x="346" y="256" class="f"><tspan class="k">isUploadedToCloud</tspan></text>
+    <text x="346" y="276" class="f">deletedOnDate · entryType</text>
+
+    <!-- Asset -->
+    <rect class="ent" x="40" y="250" width="250" height="136" rx="10"/>
+    <path class="head" d="M40 260 a10 10 0 0 1 10 -10 h230 a10 10 0 0 1 10 10 v20 h-250 z"/>
+    <text x="56" y="271" class="en">JournalEntryAssetMO</text>
+    <text x="56" y="302" class="f">assetType  <tspan fill="#8f9bb3">photo · video ·</tspan></text>
+    <text x="56" y="320" class="f"><tspan fill="#8f9bb3">           multiPinMap</tspan></text>
+    <text x="56" y="340" class="f">source · isSlim</text>
+    <text x="56" y="360" class="f"><tspan class="k">assetMetaData</tspan>  <tspan fill="#8f9bb3">JSON</tspan></text>
+
+    <!-- File -->
+    <rect class="ent" x="40" y="404" width="370" height="50" rx="10"/>
+    <text x="56" y="425" class="en" font-size="13">JournalEntryAssetFileAttachmentMO</text>
+    <text x="56" y="444" class="f">filePath · name · needsProcessing</text>
+  </g>
+
+  <!-- relations -->
+  <g stroke="#6b7891" stroke-width="1.5" fill="none" marker-end="url(#m)">
+    <path d="M262 150 H327"/>
+    <path d="M455 302 V330 H293"/>
+    <path d="M110 388 V401"/>
+  </g>
+  <text x="270" y="142" class="rel sans">journals</text>
+  <text x="300" y="322" class="rel sans">assets</text>
+  <text x="118" y="398" class="rel sans">file</text>
+
+  <!-- notes -->
+  <g class="sans">
+    <text x="612" y="120" font-size="13" font-weight="700" fill="#ffffff" letter-spacing="0.04em">WHAT TRIPS YOU UP</text>
+
+    <text x="612" y="150" class="mono" font-size="12.5" fill="#ff8fb8">title, text</text>
+    <text x="612" y="168" class="note">RTF. Journal rewrites it on open.</text>
+
+    <text x="612" y="198" class="mono" font-size="12.5" fill="#ff8fb8">mergeableAttributes</text>
+    <text x="612" y="216" class="note mono">"crdt" · v7 LE · protobuf</text>
+    <text x="612" y="234" class="note">Imports work with it empty.</text>
+
+    <text x="612" y="264" class="mono" font-size="12.5" fill="#ff8fb8">assetMetaData</text>
+    <text x="612" y="282" class="note mono">0x01 { "date": … }</text>
+    <text x="612" y="300" class="note">Core Data adds it. Never copy it in.</text>
+
+    <text x="612" y="330" class="mono" font-size="12.5" fill="#ff8fb8">filePath</text>
+    <text x="612" y="348" class="note mono">entry/asset/file.jpg</text>
+    <text x="612" y="366" class="note">under Library/Attachments/</text>
+
+    <text x="612" y="396" class="mono" font-size="12.5" fill="#ff8fb8">isUploadedToCloud = 0</text>
+    <text x="612" y="414" class="note">Journal uploads it next launch,</text>
+    <text x="612" y="432" class="note">then sets it to 1.</text>
+  </g>
+</svg>
