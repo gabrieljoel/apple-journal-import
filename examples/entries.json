@@ -1,0 +1,18 @@
+[
+  {
+    "id": "0F1E2D3C4B5A69788796A5B4C3D2E1F0",
+    "date": "2024-01-15 09:30:00",
+    "title": "An entry with a place and a photo",
+    "text": "The text, with line breaks.\nAnd accents: café, año.\n☀️ Clear · 25°C",
+    "place": { "name": "A café", "city": "Madrid", "area": "Madrid", "country": "Spain", "lat": 40.4168, "lon": -3.7038 },
+    "media": [
+      { "file": "/path/to/photo.jpg", "kind": "photo", "w": 4032, "h": 3024, "date": 726997800.0 }
+    ]
+  },
+  {
+    "id": "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+    "date": "2023-06-01 22:00:00",
+    "title": "",
+    "text": "No title, no place, no photos."
+  }
+]
